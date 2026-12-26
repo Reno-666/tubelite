@@ -1,0 +1,15 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=TubeLite
+GenericName=YouTube Client
+Comment=Lightweight Rust YouTube desktop client with uBlock Origin and AdGuard ad blocking
+Comment[vi]=Ứng dụng xem YouTube siêu nhẹ bằng Rust tích hợp chặn quảng cáo uBlock Origin và AdGuard
+Exec=tubelite %U
+Icon=tubelite
+Terminal=false
+Categories=AudioVideo;Video;Network;
+Keywords=youtube;video;adblock;ublock;adguard;rust;
+StartupNotify=true
+StartupWMClass=io.github.reno666.tubelite
+MimeType=x-scheme-handler/youtube;

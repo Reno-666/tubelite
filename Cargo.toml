@@ -1,0 +1,19 @@
+[package]
+name = "tubelite"
+version = "0.1.0"
+edition = "2021"
+description = "Lightweight Linux YouTube client in Rust with uBlock Origin and AdGuard ad blocking"
+license = "MIT"
+repository = "https://github.com/Reno-666/tubelite"
+
+[dependencies]
+gtk = "0.18"
+javascriptcore-rs = "1.1"
+webkit2gtk = { version = "2.0", features = ["v2_38"] }
+
+[profile.release]
+opt-level = "s"
+lto = "thin"
+codegen-units = 1
+strip = true
+panic = "abort"

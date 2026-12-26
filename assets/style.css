@@ -1,0 +1,190 @@
+/* TubeLite — Dark Cinema Swiss UI tokens matching YouTube Dark Mode (#0F0F0F) */
+@define-color bg_base #0F0F0F;
+@define-color bg_surface #181818;
+@define-color bg_hover #272727;
+@define-color bg_active #383838;
+@define-color border_subtle #2A2A2A;
+@define-color fg_primary #F1F1F1;
+@define-color fg_muted #AAAAAA;
+@define-color accent_ublock #E11D48;
+@define-color accent_adguard #16A34A;
+@define-color accent_youtube #FF0033;
+
+window,
+window.background {
+    background-color: @bg_base;
+    color: @fg_primary;
+}
+
+headerbar.tubelite-header {
+    background-color: @bg_base;
+    background-image: none;
+    border-bottom: 1px solid @border_subtle;
+    box-shadow: none;
+    min-height: 40px;
+    padding: 0 8px;
+}
+
+headerbar.tubelite-header .title {
+    color: @fg_primary;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+headerbar.tubelite-header .subtitle {
+    color: @fg_muted;
+    font-size: 11px;
+}
+
+headerbar.tubelite-header button.nav-btn {
+    background-color: transparent;
+    background-image: none;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    box-shadow: none;
+    color: @fg_primary;
+    min-height: 30px;
+    min-width: 30px;
+    padding: 4px 6px;
+    transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+headerbar.tubelite-header button.nav-btn:hover {
+    background-color: @bg_hover;
+}
+
+headerbar.tubelite-header button.nav-btn:active {
+    background-color: @bg_active;
+}
+
+headerbar.tubelite-header button.nav-btn:disabled {
+    opacity: 0.35;
+}
+
+headerbar.tubelite-header button.nav-btn:focus,
+headerbar.tubelite-header button.shield-btn:focus,
+popover.tubelite-popover button:focus,
+popover.tubelite-popover radiobutton:focus {
+    outline: 2px solid @fg_primary;
+    outline-offset: -2px;
+}
+
+headerbar.tubelite-header button.shield-btn {
+    background-color: @bg_surface;
+    background-image: none;
+    border: 1px solid @border_subtle;
+    border-radius: 999px;
+    box-shadow: none;
+    color: @fg_primary;
+    font-size: 12px;
+    font-weight: 600;
+    min-height: 30px;
+    padding: 2px 11px 2px 8px;
+    transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+headerbar.tubelite-header button.shield-btn:hover {
+    background-color: @bg_hover;
+}
+
+headerbar.tubelite-header button.shield-btn.engine-ublock {
+    border-color: alpha(@accent_ublock, 0.55);
+}
+
+headerbar.tubelite-header button.shield-btn.engine-adguard {
+    border-color: alpha(@accent_adguard, 0.55);
+}
+
+headerbar.tubelite-header button.shield-btn.engine-off {
+    border-color: @border_subtle;
+    color: @fg_muted;
+}
+
+.shield-count {
+    color: @fg_muted;
+    font-size: 11px;
+    font-weight: 500;
+    margin-left: 2px;
+}
+
+progressbar.load-bar {
+    min-height: 2px;
+}
+
+progressbar.load-bar trough {
+    background-color: transparent;
+    border: none;
+    min-height: 2px;
+}
+
+progressbar.load-bar progress {
+    background-color: @accent_youtube;
+    border: none;
+    border-radius: 0;
+    min-height: 2px;
+}
+
+popover.tubelite-popover {
+    background-color: @bg_surface;
+    border: 1px solid @border_subtle;
+    border-radius: 12px;
+    color: @fg_primary;
+    padding: 12px;
+}
+
+popover.tubelite-popover .popover-heading {
+    color: @fg_primary;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+popover.tubelite-popover .popover-meta {
+    color: @fg_muted;
+    font-size: 12px;
+}
+
+popover.tubelite-popover separator {
+    background-color: @border_subtle;
+    margin: 6px 0;
+}
+
+popover.tubelite-popover radiobutton {
+    border-radius: 8px;
+    color: @fg_primary;
+    font-size: 13px;
+    padding: 6px 8px;
+    transition: background-color 140ms ease;
+}
+
+popover.tubelite-popover radiobutton:hover {
+    background-color: @bg_hover;
+}
+
+popover.tubelite-popover .engine-desc {
+    color: @fg_muted;
+    font-size: 11px;
+    margin-left: 26px;
+    margin-bottom: 4px;
+}
+
+popover.tubelite-popover button.update-btn {
+    background-color: @bg_hover;
+    background-image: none;
+    border: 1px solid @border_subtle;
+    border-radius: 8px;
+    box-shadow: none;
+    color: @fg_primary;
+    font-size: 12px;
+    font-weight: 600;
+    min-height: 34px;
+    padding: 4px 12px;
+    transition: background-color 150ms ease;
+}
+
+popover.tubelite-popover button.update-btn:hover {
+    background-color: @bg_active;
+}
+
+popover.tubelite-popover button.update-btn:disabled {
+    opacity: 0.55;
+}
