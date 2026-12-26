@@ -5,36 +5,35 @@
 <h1 align="center">TubeLite</h1>
 
 <p align="center">
-  <strong>Ứng dụng xem YouTube siêu nhẹ cho Linux viết bằng Rust, tích hợp chặn quảng cáo chuẩn uBlock Origin &amp; AdGuard.</strong>
+  <strong>Ứng dụng xem YouTube giao diện native riêng siêu nhẹ cho Linux viết bằng Rust, tích hợp chặn quảng cáo chuẩn uBlock Origin &amp; AdGuard.</strong>
 </p>
 
 ---
 
 ## Tính năng chính
 
-- **Siêu nhẹ, khởi động tức thì**: Viết hoàn toàn bằng Rust sử dụng trực tiếp GTK3 + WebKit2GTK 4.1 của hệ thống — không Electron, không Chromium nhúng nặng nề.
-- **Chặn quảng cáo 3 lớp theo chuẩn uBlock Origin & AdGuard**:
-  1. **Tầng mạng (WebKit Content Blocker)**: Phân tích cú pháp filter uBlock Origin (`uAssets`) và AdGuard (`AdGuard Base + Tracking`) sang bộ lọc bytecode C++ của WebKit2GTK.
-  2. **Tầng giao diện (Cosmetic CSS)**: Ẩn hoàn toàn thẻ quảng cáo tài trợ, banner masthead, quảng cáo trong feed và hộp thoại nhắc tắt adblock.
-  3. **Tầng luồng video (Scriptlets `json-prune` / `set-constant`)**: Tiêm ở `document_start` để gọt `adPlacements`, `playerAds`, `adSlots`, kết hợp tự bỏ qua dự phòng nếu có quảng cáo lọt qua.
-- **Chuyển đổi & đồng bộ bộ lọc tức thì**: Chọn **uBlock Origin**, **AdGuard**, hoặc **Tắt** ngay trên thanh tiêu đề; bấm **Cập nhật bộ lọc mới nhất** để tải danh sách chính thức từ GitHub uBlock Origin / AdGuard.
-- **Giao diện Dark Mode đồng bộ YouTube (`#0F0F0F`)**: Thanh tiêu đề tối giản không nháy trắng lúc mở, bộ icon SVG sắc nét đầy đủ mọi cỡ `hicolor` (`16px`–`512px` + vector SVG), lưu phiên đăng nhập YouTube & kênh đăng ký bền vững.
-- **Toàn màn hình tự nhiên & phím tắt đầy đủ**: Tự ẩn thanh tiêu đề khi bật fullscreen trong trình phát YouTube.
+- **Giao diện Native Rust riêng biệt (không phải trình duyệt bọc web)**:
+  - Sidebar điều hướng riêng: **Trang chủ**, **Âm nhạc**, **Trò chơi**, **Công nghệ**, **Kênh đăng ký**, **Video đã xem**, **Xem sau**.
+  - Thanh tìm kiếm native dạng pill (`Ctrl+L`), dãy chip lọc danh mục, lưới thẻ video 16:9 tải ảnh bất đồng bộ có cache đĩa, và trang xem video 2 cột kèm danh sách **Tiếp theo**.
+  - Thư viện cá nhân (Kênh đăng ký qua YouTube RSS chính thức, Lịch sử xem, Xem sau) lưu cục bộ không cần đăng nhập tài khoản Google.
+- **Chặn quảng cáo 2 tầng chuẩn uBlock Origin & AdGuard**:
+  1. **Tầng dữ liệu Native Rust**: Tự động lọc sạch thẻ tài trợ (`adSlotRenderer`, `promotedSparklesWebRenderer`, `inFeedAdLayoutRenderer`...) khi tải dữ liệu YouTube InnerTube.
+  2. **Tầng trình phát video không viền (Player-Only 16:9)**: Biên dịch bộ lọc **uBlock Origin (`uAssets`)** hoặc **AdGuard (`AdGuard Base + Tracking`)** sang `WebKitUserContentFilterStore` (C++) kết hợp Cosmetic CSS và Scriptlets `json-prune` / `set-constant`, phát mượt mọi video 1080p/4K sạch quảng cáo.
+- **Chuyển đổi & cập nhật bộ lọc tức thì**: Đổi qua lại **uBlock Origin**, **AdGuard**, hoặc **Tắt** ngay trên thanh tiêu đề; bấm **Cập nhật bộ lọc mới nhất** để đồng bộ danh sách chính thức.
+- **Đầy đủ icon Linux (`hicolor`)**: Icon SVG gốc + 8 cỡ PNG (`16px`–`512px`), 20 icon SVG đồng nhất cho toàn bộ giao diện, file `.desktop` cài đặt sẵn sàng cho KDE Plasma / GNOME / Hyprland.
 
 ## Phím tắt
 
 | Phím tắt | Chức năng |
 |---|---|
-| `Alt + Left` / `Alt + Right` | Quay lại / Tiến tới |
-| `Ctrl + R` hoặc `F5` | Tải lại trang |
-| `Ctrl + H` hoặc `Alt + Home` | Về trang chủ YouTube |
-| `Ctrl + L` | Tập trung con trỏ vào thanh tìm kiếm YouTube |
+| `Ctrl + L` | Tập trung con trỏ vào thanh tìm kiếm |
+| `Alt + Left` | Quay lại danh sách video từ trang xem |
+| `Ctrl + H` | Về Trang chủ |
+| `Ctrl + R` hoặc `F5` | Làm mới danh sách / tải lại video |
 | `F11` | Bật / tắt toàn màn hình |
 | `Ctrl + Q` | Thoát ứng dụng |
 
 ## Yêu cầu hệ thống
-
-Cài đặt thư viện phát triển GTK3 + WebKit2GTK 4.1 và Rust toolchain:
 
 - **Arch Linux / Manjaro / CachyOS**:
   ```bash
@@ -57,11 +56,6 @@ cd tubelite
 chmod +x install.sh
 ./install.sh
 ```
-
-Script `install.sh` sẽ biên dịch bản `--release` tối ưu dung lượng và cài đặt:
-- Binary vào `~/.local/bin/tubelite`
-- File khởi chạy desktop vào `~/.local/share/applications/tubelite.desktop`
-- Đầy đủ bộ icon SVG & PNG (`16x16` đến `512x512`) vào `~/.local/share/icons/hicolor/`
 
 Gỡ cài đặt:
 ```bash

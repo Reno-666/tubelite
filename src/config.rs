@@ -4,7 +4,6 @@ use std::path::PathBuf;
 use crate::adblock::FilterEngine;
 
 pub const APP_ID: &str = "io.github.reno666.tubelite";
-pub const YOUTUBE_HOME: &str = "https://www.youtube.com";
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct AppConfig {

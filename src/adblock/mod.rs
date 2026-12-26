@@ -141,7 +141,16 @@ pub fn update_remote_filters(engine: FilterEngine) -> Result<usize, String> {
 
     for url in urls {
         let output = Command::new("curl")
-            .args(["--fail", "--silent", "--show-error", "--location", "--max-time", "20", url])
+            .args([
+                "-4",
+                "--fail",
+                "--silent",
+                "--show-error",
+                "--location",
+                "--max-time",
+                "20",
+                url,
+            ])
             .output()
             .map_err(|e| format!("Không thể chạy curl: {e}"))?;
 

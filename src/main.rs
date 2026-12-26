@@ -1,7 +1,9 @@
 mod adblock;
 mod config;
 mod icons;
+mod library;
 mod ui;
+mod youtube;
 
 use std::cell::RefCell;
 

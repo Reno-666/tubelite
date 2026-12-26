@@ -1,75 +1,198 @@
-/* TubeLite — Dark Cinema Swiss UI tokens matching YouTube Dark Mode (#0F0F0F) */
-@define-color bg_base #0F0F0F;
-@define-color bg_surface #181818;
-@define-color bg_hover #272727;
-@define-color bg_active #383838;
-@define-color border_subtle #2A2A2A;
-@define-color fg_primary #F1F1F1;
-@define-color fg_muted #AAAAAA;
-@define-color accent_ublock #E11D48;
-@define-color accent_adguard #16A34A;
-@define-color accent_youtube #FF0033;
+/* TubeLite — Native Rust Cinema Dark UI (Swiss Minimalism) */
+@define-color bg_canvas #0B0B0F;
+@define-color bg_sidebar #111117;
+@define-color bg_surface #171720;
+@define-color bg_elevated #20202C;
+@define-color bg_hover #282836;
+@define-color bg_active #343446;
+@define-color border_subtle #262634;
+@define-color fg_primary #F4F4F8;
+@define-color fg_secondary #A6A6BA;
+@define-color accent_red #E11D48;
+@define-color accent_red_hover #F43F5E;
+@define-color accent_green #16A34A;
 
 window,
 window.background {
-    background-color: @bg_base;
+    background-color: @bg_canvas;
     color: @fg_primary;
 }
 
+/* === HeaderBar === */
 headerbar.tubelite-header {
-    background-color: @bg_base;
+    background-color: @bg_sidebar;
     background-image: none;
     border-bottom: 1px solid @border_subtle;
     box-shadow: none;
-    min-height: 40px;
-    padding: 0 8px;
+    min-height: 48px;
+    padding: 0 10px;
 }
 
-headerbar.tubelite-header .title {
+.brand-btn {
+    background: transparent;
+    border: none;
+    border-radius: 10px;
+    box-shadow: none;
+    padding: 4px 10px 4px 6px;
+    transition: background-color 150ms ease;
+}
+
+.brand-btn:hover {
+    background-color: @bg_hover;
+}
+
+.brand-title {
+    color: @fg_primary;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: -0.2px;
+}
+
+entry.search-pill {
+    background-color: @bg_surface;
+    background-image: none;
+    border: 1px solid @border_subtle;
+    border-radius: 999px;
+    box-shadow: none;
     color: @fg_primary;
     font-size: 13px;
-    font-weight: 600;
+    min-height: 34px;
+    min-width: 360px;
+    padding: 0 14px;
+    transition: border-color 150ms ease, background-color 150ms ease;
 }
 
-headerbar.tubelite-header .subtitle {
-    color: @fg_muted;
-    font-size: 11px;
+entry.search-pill:focus {
+    background-color: @bg_elevated;
+    border-color: @accent_red;
+    outline: none;
 }
 
-headerbar.tubelite-header button.nav-btn {
+button.nav-btn {
     background-color: transparent;
     background-image: none;
     border: 1px solid transparent;
     border-radius: 8px;
     box-shadow: none;
     color: @fg_primary;
-    min-height: 30px;
-    min-width: 30px;
-    padding: 4px 6px;
-    transition: background-color 150ms ease, border-color 150ms ease;
+    min-height: 32px;
+    min-width: 32px;
+    padding: 4px 7px;
+    transition: background-color 150ms ease;
 }
 
-headerbar.tubelite-header button.nav-btn:hover {
+button.nav-btn:hover {
     background-color: @bg_hover;
 }
 
-headerbar.tubelite-header button.nav-btn:active {
+button.nav-btn:active {
     background-color: @bg_active;
 }
 
-headerbar.tubelite-header button.nav-btn:disabled {
+button.nav-btn:disabled {
     opacity: 0.35;
 }
 
-headerbar.tubelite-header button.nav-btn:focus,
-headerbar.tubelite-header button.shield-btn:focus,
-popover.tubelite-popover button:focus,
-popover.tubelite-popover radiobutton:focus {
+button:focus,
+radiobutton:focus {
     outline: 2px solid @fg_primary;
     outline-offset: -2px;
 }
 
-headerbar.tubelite-header button.shield-btn {
+button.shield-btn {
+    background-color: @bg_surface;
+    background-image: none;
+    border: 1px solid @border_subtle;
+    border-radius: 999px;
+    box-shadow: none;
+    color: @fg_primary;
+    font-size: 12px;
+    font-weight: 600;
+    min-height: 32px;
+    padding: 2px 12px 2px 8px;
+    transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+button.shield-btn:hover {
+    background-color: @bg_hover;
+}
+
+button.shield-btn.engine-ublock {
+    border-color: alpha(@accent_red, 0.65);
+}
+
+button.shield-btn.engine-adguard {
+    border-color: alpha(@accent_green, 0.65);
+}
+
+button.shield-btn.engine-off {
+    border-color: @border_subtle;
+    color: @fg_secondary;
+}
+
+.shield-count {
+    color: @fg_secondary;
+    font-size: 11px;
+    font-weight: 600;
+    margin-left: 2px;
+}
+
+/* === Sidebar === */
+.tubelite-sidebar {
+    background-color: @bg_sidebar;
+    border-right: 1px solid @border_subtle;
+    padding: 12px 10px;
+}
+
+.sidebar-section {
+    color: @fg_secondary;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    margin: 12px 10px 6px 10px;
+}
+
+button.sidebar-item {
+    background-color: transparent;
+    background-image: none;
+    border: none;
+    border-radius: 10px;
+    box-shadow: none;
+    color: @fg_primary;
+    font-size: 13px;
+    font-weight: 500;
+    min-height: 36px;
+    padding: 6px 12px;
+    transition: background-color 140ms ease;
+}
+
+button.sidebar-item:hover {
+    background-color: @bg_hover;
+}
+
+button.sidebar-item.active {
+    background-color: @bg_elevated;
+    font-weight: 700;
+}
+
+.sidebar-sep {
+    background-color: @border_subtle;
+    margin: 8px 6px;
+}
+
+.sidebar-empty {
+    color: @fg_secondary;
+    font-size: 12px;
+    margin: 4px 12px;
+}
+
+/* === Category Chips === */
+.chip-bar {
+    background-color: @bg_canvas;
+    padding: 12px 20px 6px 20px;
+}
+
+button.cat-chip {
     background-color: @bg_surface;
     background-image: none;
     border: 1px solid @border_subtle;
@@ -79,57 +202,254 @@ headerbar.tubelite-header button.shield-btn {
     font-size: 12px;
     font-weight: 600;
     min-height: 30px;
-    padding: 2px 11px 2px 8px;
-    transition: background-color 150ms ease, border-color 150ms ease;
+    padding: 4px 14px;
+    transition: background-color 140ms ease, color 140ms ease;
 }
 
-headerbar.tubelite-header button.shield-btn:hover {
+button.cat-chip:hover {
     background-color: @bg_hover;
 }
 
-headerbar.tubelite-header button.shield-btn.engine-ublock {
-    border-color: alpha(@accent_ublock, 0.55);
+button.cat-chip.active {
+    background-color: @fg_primary;
+    border-color: @fg_primary;
+    color: @bg_canvas;
 }
 
-headerbar.tubelite-header button.shield-btn.engine-adguard {
-    border-color: alpha(@accent_adguard, 0.55);
+/* === Feed Header & Grid === */
+.feed-header {
+    padding: 8px 20px 4px 20px;
 }
 
-headerbar.tubelite-header button.shield-btn.engine-off {
-    border-color: @border_subtle;
-    color: @fg_muted;
+.feed-title {
+    color: @fg_primary;
+    font-size: 18px;
+    font-weight: 700;
 }
 
-.shield-count {
-    color: @fg_muted;
+.feed-subtitle {
+    color: @fg_secondary;
+    font-size: 12px;
+}
+
+.feed-grid {
+    background-color: @bg_canvas;
+    padding: 12px 20px 24px 20px;
+}
+
+flowboxchild {
+    background: transparent;
+    border: none;
+    padding: 0;
+}
+
+button.video-card {
+    background-color: @bg_surface;
+    background-image: none;
+    border: 1px solid @border_subtle;
+    border-radius: 14px;
+    box-shadow: none;
+    padding: 0;
+    transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+button.video-card:hover {
+    background-color: @bg_elevated;
+    border-color: #3A3A4E;
+}
+
+.thumb-frame {
+    background-color: #09090D;
+    border-top-left-radius: 13px;
+    border-top-right-radius: 13px;
+}
+
+.duration-badge {
+    background-color: rgba(11, 11, 15, 0.88);
+    border-radius: 6px;
+    color: #FFFFFF;
     font-size: 11px;
+    font-weight: 700;
+    margin: 8px;
+    padding: 2px 6px;
+}
+
+.duration-badge.live {
+    background-color: @accent_red;
+}
+
+.card-body {
+    padding: 10px 12px 12px 12px;
+}
+
+.card-title {
+    color: @fg_primary;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.card-channel {
+    color: @fg_secondary;
+    font-size: 12px;
     font-weight: 500;
-    margin-left: 2px;
+    margin-top: 4px;
 }
 
-progressbar.load-bar {
-    min-height: 2px;
+.card-meta {
+    color: #8888A0;
+    font-size: 11px;
+    margin-top: 2px;
 }
 
-progressbar.load-bar trough {
-    background-color: transparent;
+/* === Watch View === */
+.watch-root {
+    background-color: @bg_canvas;
+    padding: 16px 20px 24px 20px;
+}
+
+.player-frame {
+    background-color: #000000;
+    border: 1px solid @border_subtle;
+    border-radius: 14px;
+}
+
+.watch-title {
+    color: @fg_primary;
+    font-size: 19px;
+    font-weight: 800;
+    margin-top: 14px;
+}
+
+.watch-channel-name {
+    color: @fg_primary;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.watch-stats {
+    color: @fg_secondary;
+    font-size: 12px;
+}
+
+button.sub-btn {
+    background-color: @accent_red;
+    background-image: none;
     border: none;
-    min-height: 2px;
+    border-radius: 999px;
+    box-shadow: none;
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 700;
+    min-height: 36px;
+    padding: 4px 18px;
+    transition: background-color 150ms ease;
 }
 
-progressbar.load-bar progress {
-    background-color: @accent_youtube;
-    border: none;
-    border-radius: 0;
-    min-height: 2px;
+button.sub-btn:hover {
+    background-color: @accent_red_hover;
+}
+
+button.sub-btn.subscribed {
+    background-color: @bg_elevated;
+    border: 1px solid @border_subtle;
+    color: @fg_primary;
+}
+
+button.sub-btn.subscribed:hover {
+    background-color: @bg_hover;
+}
+
+button.action-pill {
+    background-color: @bg_surface;
+    background-image: none;
+    border: 1px solid @border_subtle;
+    border-radius: 999px;
+    box-shadow: none;
+    color: @fg_primary;
+    font-size: 12px;
+    font-weight: 600;
+    min-height: 36px;
+    padding: 4px 14px;
+    transition: background-color 150ms ease;
+}
+
+button.action-pill:hover {
+    background-color: @bg_hover;
+}
+
+button.action-pill.saved {
+    border-color: alpha(@accent_green, 0.7);
+}
+
+.watch-desc-box {
+    background-color: @bg_surface;
+    border: 1px solid @border_subtle;
+    border-radius: 12px;
+    margin-top: 12px;
+    padding: 12px 14px;
+}
+
+.watch-desc-text {
+    color: #D4D4E2;
+    font-size: 13px;
+}
+
+.upnext-heading {
+    color: @fg_primary;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+button.related-card {
+    background-color: @bg_surface;
+    background-image: none;
+    border: 1px solid @border_subtle;
+    border-radius: 12px;
+    box-shadow: none;
+    margin-bottom: 8px;
+    padding: 8px;
+    transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+button.related-card:hover {
+    background-color: @bg_elevated;
+    border-color: #3A3A4E;
+}
+
+.related-title {
+    color: @fg_primary;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.related-meta {
+    color: @fg_secondary;
+    font-size: 11px;
+}
+
+/* === Status / Empty / Popover === */
+.status-box {
+    padding: 48px 24px;
+}
+
+.status-title {
+    color: @fg_primary;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.status-sub {
+    color: @fg_secondary;
+    font-size: 13px;
 }
 
 popover.tubelite-popover {
     background-color: @bg_surface;
     border: 1px solid @border_subtle;
-    border-radius: 12px;
+    border-radius: 14px;
     color: @fg_primary;
-    padding: 12px;
+    padding: 14px;
 }
 
 popover.tubelite-popover .popover-heading {
@@ -139,7 +459,7 @@ popover.tubelite-popover .popover-heading {
 }
 
 popover.tubelite-popover .popover-meta {
-    color: @fg_muted;
+    color: @fg_secondary;
     font-size: 12px;
 }
 
@@ -153,7 +473,6 @@ popover.tubelite-popover radiobutton {
     color: @fg_primary;
     font-size: 13px;
     padding: 6px 8px;
-    transition: background-color 140ms ease;
 }
 
 popover.tubelite-popover radiobutton:hover {
@@ -161,14 +480,14 @@ popover.tubelite-popover radiobutton:hover {
 }
 
 popover.tubelite-popover .engine-desc {
-    color: @fg_muted;
+    color: @fg_secondary;
     font-size: 11px;
     margin-left: 26px;
     margin-bottom: 4px;
 }
 
 popover.tubelite-popover button.update-btn {
-    background-color: @bg_hover;
+    background-color: @bg_elevated;
     background-image: none;
     border: 1px solid @border_subtle;
     border-radius: 8px;
@@ -178,11 +497,10 @@ popover.tubelite-popover button.update-btn {
     font-weight: 600;
     min-height: 34px;
     padding: 4px 12px;
-    transition: background-color 150ms ease;
 }
 
 popover.tubelite-popover button.update-btn:hover {
-    background-color: @bg_active;
+    background-color: @bg_hover;
 }
 
 popover.tubelite-popover button.update-btn:disabled {
